@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { calcSkidPatches } from "../drivetrainMath";
 import {
   applyChainringConfig,
   applyFixieMode,
   defaultSetup,
   isCrossChained,
+  withRearTeeth,
 } from "../setupDefaults";
 
 describe("applyChainringConfig", () => {
@@ -26,6 +28,56 @@ describe("applyChainringConfig", () => {
     const next = applyChainringConfig(setup, "3x");
     expect(next.cogs).toEqual(setup.cogs);
     expect(next.frontRings).toEqual([50, 39, 30]);
+  });
+});
+
+describe("applyFixieMode", () => {
+  const multi = (frontTeeth: number, rearTeeth: number) => ({
+    ...defaultSetup("a"),
+    frontRings: [frontTeeth],
+    activeFrontIndex: 0,
+    rearTeeth,
+  });
+
+  it("avoids a degenerate 1-patch ratio for 48x16 by picking a 17T cog", () => {
+    const fixie = applyFixieMode(multi(48, 16));
+    expect(fixie.mode).toBe("fixie");
+    expect(fixie.frontRings).toEqual([48]);
+    expect(fixie.rearTeeth).toBe(17);
+    expect(fixie.cogs).toEqual([17]);
+    expect(calcSkidPatches(48, fixie.rearTeeth).oneLeg).toBeGreaterThan(1);
+  });
+
+  it("avoids 42x14 and keeps 16T for odd chainrings like 49T", () => {
+    const even = applyFixieMode(multi(42, 14));
+    expect(even.rearTeeth).toBe(17);
+    expect(calcSkidPatches(42, even.rearTeeth).oneLeg).toBeGreaterThan(1);
+
+    const odd = applyFixieMode(multi(49, 16));
+    expect(odd.rearTeeth).toBe(16);
+    expect(calcSkidPatches(49, odd.rearTeeth).oneLeg).toBe(16);
+  });
+
+  it("preserves the setup's own wheel and tire on mode switch", () => {
+    const setup = {
+      ...defaultSetup("a"),
+      frontRings: [48],
+      activeFrontIndex: 0,
+      rearTeeth: 16,
+      rimId: "20" as const,
+      tireWidthMm: 44.45,
+    };
+    const fixie = applyFixieMode(setup);
+    expect(fixie.rimId).toBe("20");
+    expect(fixie.tireWidthMm).toBe(44.45);
+  });
+
+  it("keeps a manual 16T step while already in fixie mode", () => {
+    const fixie = applyFixieMode(multi(48, 16));
+    const stepped = withRearTeeth(fixie, 16);
+    expect(stepped.rearTeeth).toBe(16);
+    expect(stepped.cogs).toEqual([16]);
+    expect(applyFixieMode(stepped)).toBe(stepped);
   });
 });
 

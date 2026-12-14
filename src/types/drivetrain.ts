@@ -28,6 +28,8 @@ export interface CassettePreset {
   cogs: number[];
 }
 
+export type SkidLegMode = "oneLeg" | "ambidextrous";
+
 export interface SkidPatches {
   gcd: number;
   frontReduced: number;

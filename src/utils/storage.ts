@@ -5,6 +5,7 @@ import { clampTireWidthMm, RIM_PRESETS } from "../core/wheelPresets";
 const STORAGE_KEY = "gearlab:state:v1";
 
 export interface PersistedState {
+  calcSetup: SetupState;
   setupA: SetupState;
   setupB: SetupState;
 }
@@ -74,6 +75,12 @@ function normalizeSetup(value: unknown): SetupState | null {
   };
 }
 
+const cloneSetup = (setup: SetupState): SetupState => ({
+  ...setup,
+  frontRings: [...setup.frontRings],
+  cogs: [...setup.cogs],
+});
+
 export function loadPersisted(): PersistedState | null {
   try {
     if (typeof localStorage === "undefined") return null;
@@ -83,15 +90,14 @@ export function loadPersisted(): PersistedState | null {
     const setupA = normalizeSetup(parsed.setupA);
     const setupB = normalizeSetup(parsed.setupB);
     if (!setupA || !setupB) return null;
-    // Wheel setup and cadence are shared across both setups.
+    // Legacy states had one shared calculator setup identical to setupA.
+    const calcSetup = normalizeSetup(parsed.calcSetup) ?? cloneSetup(setupA);
+    const rpm = calcSetup.rpm;
+    // Cadence stays shared; wheel & tire settings remain per setup.
     return {
-      setupA,
-      setupB: {
-        ...setupB,
-        rpm: setupA.rpm,
-        rimId: setupA.rimId,
-        tireWidthMm: setupA.tireWidthMm,
-      },
+      calcSetup,
+      setupA: { ...setupA, rpm },
+      setupB: { ...setupB, rpm },
     };
   } catch {
     return null;

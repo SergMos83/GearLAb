@@ -10,7 +10,6 @@ import { activeFrontTeeth, setupStats, wheelMmFor } from "../core/gearTracks";
 import { buildComparisonVerdict, type SetupInput } from "../core/setupAdvisor";
 import { wheelLabelFor } from "../core/wheelPresets";
 import { formatCompareShare } from "../core/shareFormat";
-import WheelTirePicker from "../components/WheelTirePicker";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { trackGearEvent } from "../utils/telemetry";
 import { hapticTap } from "../utils/telegram";
@@ -113,16 +112,6 @@ export default function CompareTab({
     if (setupB.rpm !== rpm) handleChangeB({ ...setupB, rpm });
   };
 
-  const setSharedWheel = (next: SetupState) => {
-    const patch = { rimId: next.rimId, tireWidthMm: next.tireWidthMm };
-    if (setupA.rimId !== next.rimId || setupA.tireWidthMm !== next.tireWidthMm) {
-      handleChangeA({ ...setupA, ...patch });
-    }
-    if (setupB.rimId !== next.rimId || setupB.tireWidthMm !== next.tireWidthMm) {
-      handleChangeB({ ...setupB, ...patch });
-    }
-  };
-
   const handleCopy = () => {
     void copy(formatCompareShare(toShare(setupA), toShare(setupB)), {
       scope: "compare",
@@ -138,7 +127,7 @@ export default function CompareTab({
           title="Сетап А"
           accent="blue"
           showCadence={false}
-          showWheel={false}
+          showWheel={true}
           onSendToCalculator={() => sendToCalculator(setupA)}
         />
       </div>
@@ -149,12 +138,11 @@ export default function CompareTab({
           title="Сетап Б"
           accent="orange"
           showCadence={false}
-          showWheel={false}
+          showWheel={true}
           onSendToCalculator={() => sendToCalculator(setupB)}
         />
       </div>
-      <div className="flex flex-col gap-3 rounded-xl border border-slate-700 bg-slate-900/70 p-3">
-        <WheelTirePicker value={setupA} onChange={setSharedWheel} />
+      <div className="rounded-xl border border-slate-700 bg-slate-900/70 p-3">
         <CadenceSlider
           value={setupA.rpm}
           onChange={setSharedRpm}

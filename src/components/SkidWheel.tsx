@@ -1,5 +1,10 @@
+import { calcSkidPatches } from "../core/drivetrainMath";
+import type { SkidLegMode } from "../types/drivetrain";
+
 interface SkidWheelProps {
-  patchCount: number;
+  frontTeeth: number;
+  rearTeeth: number;
+  legMode: SkidLegMode;
 }
 
 const CX = 80;
@@ -7,7 +12,9 @@ const CY = 80;
 const RING_R = 62;
 const MAX_VISIBLE = 12;
 
-export default function SkidWheel({ patchCount }: SkidWheelProps) {
+export default function SkidWheel({ frontTeeth, rearTeeth, legMode }: SkidWheelProps) {
+  // Recomputed from props on every render so the wheel never lags behind steps.
+  const patchCount = calcSkidPatches(frontTeeth, rearTeeth)[legMode];
   const shown = Math.max(1, Math.min(patchCount, MAX_VISIBLE));
   const overflow = Math.max(0, patchCount - shown);
   const marks = Array.from({ length: shown }, (_, i) => {

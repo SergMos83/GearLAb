@@ -53,7 +53,12 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
       />
 
       {isFixie ? (
-        <SkidPatchPanel setup={setup} onChange={onChange} />
+        <SkidPatchPanel
+          setup={setup}
+          frontTeeth={frontTeeth}
+          rearTeeth={rearTeeth}
+          onChange={onChange}
+        />
       ) : (
         <SpeedChartSvg setupA={setup} />
       )}

@@ -20,3 +20,11 @@ Compressed history of completed features. Read this to understand past architect
 ### [2026-12-14] - Step 6: Unified Rim Diameter & Tire Width Picker
 - Summary: Replaced fixed wheel presets with ETRTO rim diameters (16"–32"), dynamic circumference math, a shared mm/inches tire width picker with steppers and context presets across both tabs, and backward-compatible persistence.
 - Files: src/core/wheelPresets.ts, src/components/WheelTirePicker.tsx, src/types/drivetrain.ts, src/types/setup.ts, src/core/gearTracks.ts, src/core/setupDefaults.ts, src/utils/storage.ts, src/App.tsx, src/components/DrivetrainForm.tsx, src/components/DrivetrainStageSvg.tsx, src/components/CadenceSlider.tsx, src/tabs/CalculatorTab.tsx, src/tabs/CompareTab.tsx, src/core/__tests__/wheelPresets.test.ts, src/core/__tests__/drivetrainMath.test.ts (deleted src/components/WheelSelect.tsx).
+
+### [2026-12-14] - Step 6b: Fixie Skid-Patch Initial Render & Reactivity Fix
+- Summary: Made `applyFixieMode` pick a non-degenerate default cog (17T even / 16T odd) on mode switch while preserving manual fixie steps, and refactored `SkidPatchPanel`/`SkidWheel` to recompute skid patches directly from `frontTeeth`/`rearTeeth` props on every render with new unit tests.
+- Files: src/core/setupDefaults.ts, src/types/drivetrain.ts, src/components/SkidPatchPanel.tsx, src/components/SkidWheel.tsx, src/tabs/CalculatorTab.tsx, src/core/__tests__/setupDefaults.test.ts, src/components/__tests__/SkidPatchPanel.test.tsx.
+
+### [2026-12-14] - Step 7: Per-Setup Wheel/Tire in Compare, Clean Unit Toggle & Instant Skid-Patches
+- Summary: Gave Tab 2 independent wheel/tire pickers inside both Setup A/B cards plus a dedicated persisted `calcSetup` for Tab 1 (cadence still shared), moved the `мм | дюймы` toggle into the tire-width label header, and verified the non-degenerate fixie defaults and synchronous skid-patch rendering with new tests.
+- Files: src/App.tsx, src/utils/storage.ts, src/tabs/CompareTab.tsx, src/components/WheelTirePicker.tsx, src/core/__tests__/setupAdvisor.test.ts, src/core/__tests__/setupDefaults.test.ts, src/utils/__tests__/storage.test.ts.

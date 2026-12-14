@@ -89,7 +89,24 @@ export default function WheelTirePicker({
           </select>
         </label>
         <div className="flex flex-col gap-1 text-[11px] text-slate-400">
-          Ширина покрышки
+          <div className="flex items-center justify-between gap-1">
+            <span>Ширина покрышки</span>
+            <div className="flex shrink-0 rounded-full bg-slate-800 p-0.5 text-[10px]">
+              {(["mm", "in"] as TireUnit[]).map((u) => (
+                <button
+                  key={u}
+                  type="button"
+                  aria-label={u === "mm" ? "Миллиметры" : "Дюймы"}
+                  onClick={() => switchUnit(u)}
+                  className={`rounded-full px-1.5 py-0.5 font-semibold leading-none ${
+                    unit === u ? `${theme.bg} text-white` : "text-slate-400"
+                  }`}
+                >
+                  {u === "mm" ? "мм" : "дюймы"}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className={`flex items-center gap-1 rounded-lg border ${theme.border} bg-slate-900/60 p-1`}>
             <button type="button" aria-label="Уменьшить ширину" onClick={() => step(-1)} className={BTN}>−</button>
             <input
@@ -102,19 +119,6 @@ export default function WheelTirePicker({
               className="min-w-0 flex-1 bg-transparent text-center text-sm font-semibold text-white outline-none"
             />
             <button type="button" aria-label="Увеличить ширину" onClick={() => step(1)} className={BTN}>+</button>
-            <div className="flex shrink-0 rounded-md bg-slate-800 p-0.5 text-[10px]">
-              {(["mm", "in"] as TireUnit[]).map((u) => (
-                <button
-                  key={u}
-                  type="button"
-                  aria-label={u === "mm" ? "Миллиметры" : "Дюймы"}
-                  onClick={() => switchUnit(u)}
-                  className={`rounded px-1.5 py-0.5 font-semibold ${unit === u ? `${theme.bg} text-white` : "text-slate-400"}`}
-                >
-                  {u === "mm" ? "мм" : '"'}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>

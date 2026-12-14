@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { speedKmh } from "../drivetrainMath";
 import {
   buildComparisonVerdict,
   getNeighborCogs,
@@ -56,6 +57,23 @@ describe("buildComparisonVerdict", () => {
       5,
     );
     expect(verdict.climbingEasePct).toBeGreaterThan(0);
+  });
+
+  it("uses each setup's own wheel circumference independently", () => {
+    const roadMm = 2136;
+    const miniMm = 1500;
+    const rpm = 90;
+    const verdict = buildComparisonVerdict(
+      { frontTeeth: 48, rearTeeth: 17, chainringConfig: "1x" },
+      { frontTeeth: 48, rearTeeth: 17, chainringConfig: "1x" },
+      roadMm,
+      rpm,
+      miniMm,
+    );
+    const roadSpeed = speedKmh(48, 17, roadMm, rpm);
+    const miniSpeed = speedKmh(48, 17, miniMm, rpm);
+    expect(verdict.topSpeedDeltaKmh).toBeCloseTo(miniSpeed - roadSpeed, 5);
+    expect(verdict.topSpeedDeltaKmh).toBeLessThan(0);
   });
 
   it("gives 32-34T ring advice when converting 2x/3x to 1x", () => {

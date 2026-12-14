@@ -1,4 +1,5 @@
 import { CASSETTE_PRESETS, getCassettePreset } from "./cassettes";
+import { calcSkidPatches } from "./drivetrainMath";
 import type { ChainringConfig } from "../types/drivetrain";
 import type { SetupState } from "../types/setup";
 import { DEFAULT_RIM_ID, DEFAULT_TIRE_MM } from "./wheelPresets";
@@ -95,17 +96,33 @@ export function isCrossChained(setup: SetupState): boolean {
   return bigBig || smallSmall;
 }
 
+/** Pick a non-degenerate fixie cog: prefer 17T for even rings, 16T for odd. */
+function pickFixieRear(frontTeeth: number, currentRear: number): number {
+  const current =
+    Number.isFinite(currentRear) && currentRear > 1 ? Math.round(currentRear) : 0;
+  if (current > 0 && calcSkidPatches(frontTeeth, current).oneLeg > 1) return current;
+  const preferred = frontTeeth % 2 === 0 ? 17 : 16;
+  if (calcSkidPatches(frontTeeth, preferred).oneLeg > 1) return preferred;
+  for (let rear = 16; rear <= 24; rear += 1) {
+    if (calcSkidPatches(frontTeeth, rear).oneLeg > 1) return rear;
+  }
+  return preferred;
+}
+
 export function applyFixieMode(setup: SetupState): SetupState {
   if (setup.mode === "fixie") return setup;
+  const rawFront = setup.frontRings[setup.activeFrontIndex] ?? setup.frontRings[0] ?? 48;
+  const frontTeeth = Number.isFinite(rawFront) && rawFront > 0 ? Math.round(rawFront) : 48;
+  const rearTeeth = pickFixieRear(frontTeeth, setup.rearTeeth);
   return {
     ...setup,
     mode: "fixie",
     chainringConfig: "1x",
-    frontRings: [48],
+    frontRings: [frontTeeth],
     activeFrontIndex: 0,
     cassetteId: "",
-    cogs: [16],
-    rearTeeth: 16,
+    cogs: [rearTeeth],
+    rearTeeth,
   };
 }
 

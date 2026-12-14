@@ -1,20 +1,21 @@
 import { useState } from "react";
 import type { SetupState } from "../types/setup";
+import type { SkidLegMode } from "../types/drivetrain";
 import { calcSkidPatches, developmentM, gearRatio, speedKmh } from "../core/drivetrainMath";
 import { getNeighborCogs, type CogPreview } from "../core/setupAdvisor";
-import { activeFrontTeeth, wheelMmFor } from "../core/gearTracks";
+import { wheelMmFor } from "../core/gearTracks";
 import { trackGearEvent } from "../utils/telemetry";
 import { hapticTap } from "../utils/telegram";
 import SkidWheel from "./SkidWheel";
 
-type LegMode = "oneLeg" | "ambidextrous";
-
 interface SkidPatchPanelProps {
   setup: SetupState;
+  frontTeeth: number;
+  rearTeeth: number;
   onChange: (next: SetupState) => void;
 }
 
-const LEG_MODES: { key: LegMode; label: string }[] = [
+const LEG_MODES: { key: SkidLegMode; label: string }[] = [
   { key: "oneLeg", label: "1 нога" },
   { key: "ambidextrous", label: "Обе ноги" },
 ];
@@ -28,11 +29,15 @@ function StatBox({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function SkidPatchPanel({ setup, onChange }: SkidPatchPanelProps) {
-  const [legMode, setLegMode] = useState<LegMode>("oneLeg");
-  const frontTeeth = activeFrontTeeth(setup);
-  const rearTeeth = setup.rearTeeth;
+export default function SkidPatchPanel({
+  setup,
+  frontTeeth,
+  rearTeeth,
+  onChange,
+}: SkidPatchPanelProps) {
+  const [legMode, setLegMode] = useState<SkidLegMode>("oneLeg");
   const wheelMm = wheelMmFor(setup);
+  // Derived directly from props every render: no stale state, no delayed effects.
   const patches = calcSkidPatches(frontTeeth, rearTeeth);
   const patchCount = patches[legMode];
   const ratio = gearRatio(frontTeeth, rearTeeth);
@@ -83,7 +88,7 @@ export default function SkidPatchPanel({ setup, onChange }: SkidPatchPanelProps)
       </div>
 
       <div className="flex items-center gap-2">
-        <SkidWheel patchCount={patchCount} />
+        <SkidWheel frontTeeth={frontTeeth} rearTeeth={rearTeeth} legMode={legMode} />
         <div className="flex-1">
           <div className="mb-1.5 text-center text-xs text-slate-300">
             {frontTeeth}×{rearTeeth} · {patchCount}{" "}
