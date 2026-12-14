@@ -121,6 +121,15 @@ export default function SpeedChartSvg({ setupA, setupB, onSelectSetup }: SpeedCh
             </text>
           </g>
         ))}
+        <line
+          x1={cursorX}
+          y1={TOP - 6}
+          x2={cursorX}
+          y2={height - BOTTOM}
+          stroke="#ffffff"
+          strokeWidth="1.5"
+          strokeOpacity={0.65}
+        />
         {rows.map((row, rowIndex) => (
           <ChartTrack
             key={`${row.side}-${row.track.frontTeeth}-${rowIndex}`}
@@ -131,14 +140,6 @@ export default function SpeedChartSvg({ setupA, setupB, onSelectSetup }: SpeedCh
             onLabelClick={() => toggleIsolation(row.side, row.track.frontTeeth)}
           />
         ))}
-        <line
-          x1={cursorX}
-          y1={TOP - 6}
-          x2={cursorX}
-          y2={height - BOTTOM}
-          stroke="#ffffff"
-          strokeWidth="1.5"
-        />
         <text x={cursorX} y={height - 5} textAnchor="middle" fontSize="9" fill="#ffffff">
           {scrubValue.toFixed(0)} км/ч
         </text>

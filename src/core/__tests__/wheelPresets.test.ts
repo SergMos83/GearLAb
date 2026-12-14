@@ -7,6 +7,7 @@ import {
   MIN_TIRE_MM,
   MM_PER_INCH,
   RIM_PRESETS,
+  rimOptionLabel,
   wheelCircFor,
   wheelLabelFor,
 } from "../wheelPresets";
@@ -29,6 +30,11 @@ describe("RIM_PRESETS", () => {
     expect(getRimPreset("27.5").bsdMm).toBe(584);
     expect(getRimPreset("28").bsdMm).toBe(622);
     expect(getRimPreset("32").bsdMm).toBe(686);
+  });
+
+  it("formats compact rim dropdown labels with ETRTO BSD", () => {
+    expect(rimOptionLabel(getRimPreset("16"))).toBe('16" (305 мм)');
+    expect(rimOptionLabel(getRimPreset("28"))).toBe('28" / 29" (622 мм)');
   });
 
   it("provides context-aware quick tire presets", () => {

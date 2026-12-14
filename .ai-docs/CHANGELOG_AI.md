@@ -28,3 +28,7 @@ Compressed history of completed features. Read this to understand past architect
 ### [2026-12-14] - Step 7: Per-Setup Wheel/Tire in Compare, Clean Unit Toggle & Instant Skid-Patches
 - Summary: Gave Tab 2 independent wheel/tire pickers inside both Setup A/B cards plus a dedicated persisted `calcSetup` for Tab 1 (cadence still shared), moved the `мм | дюймы` toggle into the tire-width label header, and verified the non-degenerate fixie defaults and synchronous skid-patch rendering with new tests.
 - Files: src/App.tsx, src/utils/storage.ts, src/tabs/CompareTab.tsx, src/components/WheelTirePicker.tsx, src/core/__tests__/setupAdvisor.test.ts, src/core/__tests__/setupDefaults.test.ts, src/utils/__tests__/storage.test.ts.
+
+### [2026-12-14] - Step 8: Visual Alignment Polish (WheelTirePicker & SpeedChartSvg)
+- Summary: Aligned the rim select and tire stepper boxes to identical header height (`h-7`) and control height (`h-11`), added compact `rimOptionLabel` (`16" (305 мм)`) for the rim dropdown, auto-switched the tire unit pill to inches/mm when a matching quick preset is tapped, and moved the chart scrubber cursor line beneath tracks/dots/sprocket badges with `strokeOpacity={0.65}`.
+- Files: src/core/wheelPresets.ts, src/components/WheelTirePicker.tsx, src/components/SpeedChartSvg.tsx, src/core/__tests__/wheelPresets.test.ts.

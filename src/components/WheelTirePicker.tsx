@@ -8,6 +8,7 @@ import {
   MIN_TIRE_MM,
   MM_PER_INCH,
   RIM_PRESETS,
+  rimOptionLabel,
 } from "../core/wheelPresets";
 import { hapticTap } from "../utils/telegram";
 import { ACCENTS, type FormAccent } from "./formTheme";
@@ -70,8 +71,8 @@ export default function WheelTirePicker({
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-2 gap-2">
-        <label className="flex flex-col gap-1 text-[11px] text-slate-400">
-          Диаметр обода
+        <label className="flex flex-col text-[11px] text-slate-400">
+          <span className="flex h-7 items-center">Диаметр обода</span>
           <select
             value={value.rimId}
             aria-label="Диаметр обода"
@@ -79,17 +80,17 @@ export default function WheelTirePicker({
               hapticTap("light");
               onChange({ ...value, rimId: e.target.value as SetupState["rimId"] });
             }}
-            className="rounded-lg border border-slate-700 bg-slate-800 px-2 py-1.5 text-[12px] text-slate-100"
+            className="h-11 rounded-lg border border-slate-700 bg-slate-800 px-2 text-[12px] text-slate-100"
           >
             {RIM_PRESETS.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.label} — {item.note}
+                {rimOptionLabel(item)}
               </option>
             ))}
           </select>
         </label>
-        <div className="flex flex-col gap-1 text-[11px] text-slate-400">
-          <div className="flex items-center justify-between gap-1">
+        <div className="flex flex-col text-[11px] text-slate-400">
+          <div className="flex h-7 items-center justify-between gap-1">
             <span>Ширина покрышки</span>
             <div className="flex shrink-0 rounded-full bg-slate-800 p-0.5 text-[10px]">
               {(["mm", "in"] as TireUnit[]).map((u) => (
@@ -107,7 +108,7 @@ export default function WheelTirePicker({
               ))}
             </div>
           </div>
-          <div className={`flex items-center gap-1 rounded-lg border ${theme.border} bg-slate-900/60 p-1`}>
+          <div className={`flex h-11 items-center gap-1 rounded-lg border ${theme.border} bg-slate-900/60 p-1`}>
             <button type="button" aria-label="Уменьшить ширину" onClick={() => step(-1)} className={BTN}>−</button>
             <input
               type="number"
@@ -134,6 +135,8 @@ export default function WheelTirePicker({
               type="button"
               onClick={() => {
                 hapticTap("light");
+                setUnit(preset.label.trim().endsWith('"') ? "in" : "mm");
+                setDraft(null);
                 applyMm(preset.mm);
               }}
               className={`${PILL} ${tone}`}

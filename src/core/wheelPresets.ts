@@ -35,6 +35,11 @@ export function getRimPreset(id: RimId): RimPreset {
   return RIM_PRESETS.find((rim) => rim.id === id) ?? RIM_PRESETS[5];
 }
 
+/** Compact dropdown label that never truncates on mobile: 28" / 29" (622 мм). */
+export function rimOptionLabel(rim: RimPreset): string {
+  return `${rim.label} (${rim.bsdMm} мм)`;
+}
+
 /** Exact wheel circumference in millimeters from ETRTO bead seat + tire width. */
 export function calcWheelCircumferenceMm(bsdMm: number, tireWidthMm: number): number {
   return Math.round(Math.PI * (bsdMm + 2 * tireWidthMm));

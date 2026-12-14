@@ -20,11 +20,11 @@ Use this map to locate symbols before reading files.
 - `src/components/OffersSheet.tsx` (58 LOC): OffersSheetProps (L7)
 - `src/components/SkidPatchPanel.tsx` (137 LOC): SkidPatchPanelProps (L11), StatBox (L23), applyCog (L49)
 - `src/components/SkidWheel.tsx` (59 LOC): SkidWheelProps (L4), angle (L21)
-- `src/components/SpeedChartSvg.tsx` (183 LOC): GearTrack (L8), SpeedChartSvgProps (L15), Isolation (L21), makeRow (L26), scope (L66), toggleIsolation (L79), selectSide (L88)
+- `src/components/SpeedChartSvg.tsx` (185 LOC): GearTrack (L8), SpeedChartSvgProps (L15), Isolation (L21), makeRow (L26), scope (L66), toggleIsolation (L79), selectSide (L88)
 - `src/components/StageSteppers.tsx` (138 LOC): StageSteppersProps (L10), StepperRowProps (L18), StepperRow (L30), setRear (L74), shiftFront (L81), rearMinus (L96), rearPlus (L100)
 - `src/components/ToothStepper.tsx` (73 LOC): ToothStepperProps (L4), apply (L25), step (L31)
 - `src/components/VerdictCard.tsx` (94 LOC): VerdictCardProps (L4), StatRow (L10), span (L20)
-- `src/components/WheelTirePicker.tsx` (151 LOC): TireUnit (L15), WheelTirePickerProps (L22), formatValue (L28), applyMm (L43), step (L49), handleInput (L54), switchUnit (L62)
+- `src/components/WheelTirePicker.tsx` (155 LOC): TireUnit (L15), WheelTirePickerProps (L22), formatValue (L28), applyMm (L43), step (L49), handleInput (L54), switchUnit (L62)
 - `src/components/chartGeometry.ts` (44 LOC): buildTicks (L13), xFor (L21), sprocketRadius (L27), sprocketPath (L31), step (L34)
 - `src/components/formTheme.ts` (9 LOC): FormAccent (L1)
 - `src/components/__tests__/SkidPatchPanel.test.tsx` (39 LOC): fixieSetup (L7), noop (L18), render (L20)
@@ -36,14 +36,14 @@ Use this map to locate symbols before reading files.
 - `src/core/setupAdvisor.ts` (99 LOC): SetupInput (L4), CogPreview (L10), NeighborCogs (L19), buildPreview (L27), getNeighborCogs (L45), ComparisonVerdict (L63), buildComparisonVerdict (L73), climbingEasePct (L85)
 - `src/core/setupDefaults.ts` (152 LOC): cogsFromCassette (L26), defaultSetup (L29), applyChainringConfig (L59), isCrossChained (L85), pickFixieRear (L100), applyFixieMode (L112), applyCassette (L129), withFrontRing (L137), withRearTeeth (L146)
 - `src/core/shareFormat.ts` (59 LOC): r2 (L5), r1 (L6), ShareGear (L8), gearLine (L16), formatCalculatorShare (L22), formatCompareShare (L47)
-- `src/core/wheelPresets.ts` (61 LOC): round2 (L10), inch (L11), asIn (L12), asMm (L16), getRimPreset (L34), calcWheelCircumferenceMm (L39), clampTireWidthMm (L43), wheelCircFor (L48), wheelLabelFor (L53)
+- `src/core/wheelPresets.ts` (67 LOC): round2 (L10), inch (L11), asIn (L12), asMm (L16), getRimPreset (L34), rimOptionLabel (L39), calcWheelCircumferenceMm (L44), clampTireWidthMm (L48), wheelCircFor (L53), wheelLabelFor (L58)
 - `src/core/__tests__/chainGeometry.test.ts` (77 LOC): no top-level symbols
 - `src/core/__tests__/drivetrainMath.test.ts` (98 LOC): no top-level symbols
 - `src/core/__tests__/gearTracks.test.ts` (52 LOC): no top-level symbols
 - `src/core/__tests__/setupAdvisor.test.ts` (108 LOC): aSpeed (L52), bSpeed (L53)
 - `src/core/__tests__/setupDefaults.test.ts` (113 LOC): multi (L35)
 - `src/core/__tests__/shareFormat.test.ts` (46 LOC): no top-level symbols
-- `src/core/__tests__/wheelPresets.test.ts` (92 LOC): no top-level symbols
+- `src/core/__tests__/wheelPresets.test.ts` (99 LOC): no top-level symbols
 - `src/tabs/CalculatorTab.tsx` (100 LOC): CalculatorTabProps (L16), handleCopy (L29)
 - `src/tabs/CompareTab.tsx` (190 LOC): CompareTabProps (L17), toInput (L25), toShare (L31), focusSetup (L60), sendToCalculator (L68), cardClass (L73), handleChangeA (L82), handleChangeB (L91), setSharedRpm (L110), handleCopy (L115)
 - `src/types/drivetrain.ts` (39 LOC): DrivetrainMode (L1), ChainringConfig (L3), RimId (L5), TirePreset (L7), RimPreset (L12), CassetteDiscipline (L20), CassettePreset (L22), SkidLegMode (L31), SkidPatches (L33)
