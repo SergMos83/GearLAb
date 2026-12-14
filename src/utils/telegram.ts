@@ -6,6 +6,7 @@ export interface TelegramWebApp {
   HapticFeedback?: {
     impactOccurred?: (style: "light" | "medium" | "heavy" | "rigid" | "soft") => void;
     notificationOccurred?: (type: "error" | "success" | "warning") => void;
+    selectionChanged?: () => void;
   };
 }
 
@@ -28,6 +29,14 @@ export function initTelegramWebApp(): void {
 export function hapticTap(style: "light" | "medium" | "heavy" = "light"): void {
   try {
     getTelegramWebApp()?.HapticFeedback?.impactOccurred?.(style);
+  } catch {
+    // Haptics unsupported: ignore
+  }
+}
+
+export function hapticSelect(): void {
+  try {
+    getTelegramWebApp()?.HapticFeedback?.selectionChanged?.();
   } catch {
     // Haptics unsupported: ignore
   }

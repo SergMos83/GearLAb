@@ -8,12 +8,14 @@ export const MAX_RPM = 120;
 export const DEFAULT_CASSETTE_ID = "11s-11-28";
 
 export const FRONT_RING_PRESETS: Record<ChainringConfig, number[][]> = {
-  "1x": [[38], [40], [42], [44], [46], [48], [50], [52]],
+  "1x": [[38], [40], [42], [44], [46], [48], [50], [52], [32], [34], [36]],
   "2x": [[50, 34], [52, 36], [48, 34], [46, 36], [53, 39]],
   "3x": [[50, 39, 30], [48, 38, 28], [52, 42, 32]],
 };
 
-export const FIXIE_RING_PRESETS: number[][] = [[44], [46], [48], [49], [50], [52]];
+export const FIXIE_RING_PRESETS: number[][] = [
+  [44], [46], [48], [49], [50], [52], [32], [34], [36], [42],
+];
 
 export const CASSETTE_SPEEDS: number[] = Array.from(
   new Set(CASSETTE_PRESETS.map((preset) => preset.speeds)),
@@ -59,7 +61,39 @@ export function applyChainringConfig(
   config: ChainringConfig,
 ): SetupState {
   const frontRings = FRONT_RING_PRESETS[config][0].slice();
-  return { ...setup, mode: "multi", chainringConfig: config, frontRings, activeFrontIndex: 0 };
+  const cassetteId = setup.cassetteId || DEFAULT_CASSETTE_ID;
+  const cogs =
+    setup.mode === "fixie" || setup.cogs.length <= 1
+      ? cogsFromCassette(cassetteId)
+      : setup.cogs;
+  const rearTeeth = cogs.includes(setup.rearTeeth)
+    ? setup.rearTeeth
+    : cogs[Math.floor(cogs.length / 2)];
+  return {
+    ...setup,
+    mode: "multi",
+    chainringConfig: config,
+    frontRings,
+    activeFrontIndex: 0,
+    cassetteId,
+    cogs,
+    rearTeeth,
+  };
+}
+
+/** Extreme cross-chain: big-big or small-small on 2x/3x drivetrains. */
+export function isCrossChained(setup: SetupState): boolean {
+  if (setup.mode !== "multi" || setup.chainringConfig === "1x") return false;
+  if (setup.frontRings.length < 2 || setup.cogs.length < 2) return false;
+  const active = setup.frontRings[setup.activeFrontIndex] ?? setup.frontRings[0];
+  const maxFront = Math.max(...setup.frontRings);
+  const minFront = Math.min(...setup.frontRings);
+  const sorted = [...setup.cogs].sort((a, b) => a - b);
+  const largest2 = sorted.slice(-2);
+  const smallest2 = sorted.slice(0, 2);
+  const bigBig = active === maxFront && largest2.includes(setup.rearTeeth);
+  const smallSmall = active === minFront && smallest2.includes(setup.rearTeeth);
+  return bigBig || smallSmall;
 }
 
 export function applyFixieMode(setup: SetupState): SetupState {

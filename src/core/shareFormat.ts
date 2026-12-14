@@ -32,7 +32,7 @@ export function formatCalculatorShare(
   const lines = [
     head,
     `${gear.frontTeeth}×${gear.rearTeeth} · ${gear.wheelLabel} · ${gear.rpm} RPM`,
-    `Передача: ${ratio} · Развитие: ${dev} м · Скорость: ${speed} км/ч`,
+    `Передаточное: ${ratio} · Шаг (укладка): ${dev} м · Скорость: ${speed} км/ч`,
   ];
   if (mode === "fixie") {
     const patches = calcSkidPatches(gear.frontTeeth, gear.rearTeeth);
@@ -49,9 +49,9 @@ export function formatCompareShare(a: ShareGear, b: ShareGear): string {
   const bSpeed = speedKmh(b.frontTeeth, b.rearTeeth, b.wheelMm, b.rpm);
   const delta = bSpeed - aSpeed;
   const lines = [
-    "⚖️ Сравнение A / Б",
-    gearLine("A", a),
-    gearLine("Б", b),
+    "⚖️ Сравнение Сетап А / Сетап Б",
+    gearLine("Сетап А", a),
+    gearLine("Сетап Б", b),
     `Разница скорости: ${delta >= 0 ? "+" : ""}${r1(delta)} км/ч`,
     FOOTER,
   ];

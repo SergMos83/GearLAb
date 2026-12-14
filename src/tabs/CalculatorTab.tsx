@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type { SetupState } from "../types/setup";
+import DrivetrainStageSvg from "../components/DrivetrainStageSvg";
+import ShifterControls from "../components/ShifterControls";
 import DrivetrainForm from "../components/DrivetrainForm";
 import SkidPatchPanel from "../components/SkidPatchPanel";
 import SpeedChartSvg from "../components/SpeedChartSvg";
 import OffersSheet from "../components/OffersSheet";
+import { CartIcon, CopyIcon } from "../components/ActionIcons";
 import { activeFrontTeeth, wheelMmFor } from "../core/gearTracks";
 import { getWheelPreset } from "../core/setupDefaults";
-import { developmentM, gearRatio, speedKmh } from "../core/drivetrainMath";
 import { formatCalculatorShare } from "../core/shareFormat";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { hapticTap } from "../utils/telegram";
@@ -16,15 +18,6 @@ interface CalculatorTabProps {
   onChange: (next: SetupState) => void;
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-slate-700 bg-slate-900/70 px-2 py-2 text-center">
-      <div className="text-[10px] uppercase tracking-wide text-slate-400">{label}</div>
-      <div className="text-base font-bold text-white">{value}</div>
-    </div>
-  );
-}
-
 export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
   const [offersOpen, setOffersOpen] = useState(false);
   const { copied, copy } = useCopyBadge();
@@ -32,9 +25,6 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
   const rearTeeth = setup.rearTeeth;
   const wheelMm = wheelMmFor(setup);
   const wheel = getWheelPreset(setup.wheelId);
-  const ratio = gearRatio(frontTeeth, rearTeeth);
-  const dev = developmentM(frontTeeth, rearTeeth, wheelMm);
-  const speed = speedKmh(frontTeeth, rearTeeth, wheelMm, setup.rpm);
   const isFixie = setup.mode === "fixie";
 
   const handleCopy = () => {
@@ -48,28 +38,24 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
 
   return (
     <div className="flex flex-col gap-4">
+      <DrivetrainStageSvg setup={setup} />
+      <ShifterControls setup={setup} onChange={onChange} />
       <DrivetrainForm value={setup} onChange={onChange} title="Трансмиссия" accent="blue" />
 
       {isFixie ? (
         <SkidPatchPanel setup={setup} onChange={onChange} />
       ) : (
-        <>
-          <div className="grid grid-cols-3 gap-2">
-            <Stat label="Ratio" value={ratio.toFixed(2)} />
-            <Stat label="Развитие, м" value={dev.toFixed(2)} />
-            <Stat label="Скорость, км/ч" value={speed.toFixed(1)} />
-          </div>
-          <SpeedChartSvg setupA={setup} />
-        </>
+        <SpeedChartSvg setupA={setup} />
       )}
 
       <div className="flex gap-2">
         <button
           type="button"
           onClick={handleCopy}
-          className="flex-1 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white"
         >
-          📋 Скопировать итог
+          <CopyIcon />
+          Скопировать итог
         </button>
         <button
           type="button"
@@ -77,9 +63,10 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
             hapticTap("light");
             setOffersOpen(true);
           }}
-          className="flex-1 rounded-xl border border-[#F97316]/60 bg-[#F97316]/10 px-3 py-2 text-xs font-semibold text-[#F97316]"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#F97316]/60 bg-[#F97316]/10 px-3 py-2 text-xs font-semibold text-[#F97316]"
         >
-          🛒 Найти запчасти в продаже
+          <CartIcon />
+          Найти запчасти в продаже
         </button>
       </div>
 

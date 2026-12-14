@@ -75,9 +75,10 @@ export function buildComparisonVerdict(
   setupB: SetupInput,
   wheelMm: number,
   rpm: number,
+  wheelMmB: number = wheelMm,
 ): ComparisonVerdict {
   const aSpeed = speedKmh(setupA.frontTeeth, setupA.rearTeeth, wheelMm, rpm);
-  const bSpeed = speedKmh(setupB.frontTeeth, setupB.rearTeeth, wheelMm, rpm);
+  const bSpeed = speedKmh(setupB.frontTeeth, setupB.rearTeeth, wheelMmB, rpm);
   const aDev = developmentM(setupA.frontTeeth, setupA.rearTeeth, wheelMm);
   const bDev = developmentM(setupB.frontTeeth, setupB.rearTeeth, wheelMm);
 
@@ -92,7 +93,7 @@ export function buildComparisonVerdict(
     topSpeedDeltaKmh: bSpeed - aSpeed,
     climbingEasePct,
     ringAdvice: convertingToSingle
-      ? "Converting to 1x: pick a 32–34T chainring to stay close to your previous climbing gear."
+      ? "Переход на 1x: подберите звезду 32–34T, чтобы сохранить прежнюю лёгкость в горку."
       : null,
   };
 }

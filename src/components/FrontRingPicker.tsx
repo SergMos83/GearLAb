@@ -3,6 +3,7 @@ import { trackGearEvent } from "../utils/telemetry";
 import { hapticTap } from "../utils/telegram";
 import type { SetupState } from "../types/setup";
 import { ACCENTS, SMALL_CHIP, type FormAccent } from "./formTheme";
+import ToothStepper from "./ToothStepper";
 
 interface FrontRingPickerProps {
   value: SetupState;
@@ -30,7 +31,7 @@ export default function FrontRingPicker({ value, onChange, accent }: FrontRingPi
         {value.frontRings.map((teeth, index) => (
           <div
             key={index}
-            className={`flex items-center gap-1 rounded-lg border px-2 py-1 ${
+            className={`flex items-center gap-2 rounded-lg border px-2 py-1.5 ${
               index === value.activeFrontIndex ? theme.border : "border-slate-700"
             }`}
           >
@@ -40,20 +41,18 @@ export default function FrontRingPicker({ value, onChange, accent }: FrontRingPi
                 onChange({ ...value, activeFrontIndex: index });
                 trackGearEvent("shift_gear", { activeFrontIndex: index });
               }}
-              className="text-[10px] text-slate-400"
+              className="text-[11px] font-semibold text-slate-400"
             >
               К{index + 1}
             </button>
-            <input
-              type="number"
+            <ToothStepper
+              value={teeth}
               min={20}
               max={60}
-              value={teeth}
-              aria-label={`Звезда ${index + 1}`}
-              onChange={(e) => onChange(withFrontRing(value, index, Number(e.target.value)))}
-              className="w-12 bg-transparent text-right text-sm font-semibold text-white outline-none"
+              accent={accent}
+              ariaLabel={`Звезда ${index + 1}`}
+              onChange={(next) => onChange(withFrontRing(value, index, next))}
             />
-            <span className="text-xs text-slate-400">T</span>
           </div>
         ))}
       </div>

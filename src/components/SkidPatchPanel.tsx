@@ -53,8 +53,8 @@ export default function SkidPatchPanel({ setup, onChange }: SkidPatchPanelProps)
 
   const neighborList: { key: string; title: string; preview: CogPreview }[] = neighbors
     ? [
-        { key: "harder", title: "Задняя −1T", preview: neighbors.harder },
-        { key: "easier", title: "Задняя +1T", preview: neighbors.easier },
+        { key: "harder", title: "Задний ког −1T", preview: neighbors.harder },
+        { key: "easier", title: "Задний ког +1T", preview: neighbors.easier },
       ]
     : [];
 
@@ -90,8 +90,8 @@ export default function SkidPatchPanel({ setup, onChange }: SkidPatchPanelProps)
             {patchCount === 1 ? "патч" : "патчей"}
           </div>
           <div className="grid grid-cols-3 gap-1.5">
-            <StatBox label="Ratio" value={ratio.toFixed(2)} />
-            <StatBox label="Развитие, м" value={dev.toFixed(2)} />
+            <StatBox label="Передаточное" value={ratio.toFixed(2)} />
+            <StatBox label="Шаг (укладка), м" value={dev.toFixed(2)} />
             <StatBox label="Скорость" value={`${speed.toFixed(1)}`} />
           </div>
           <div className="mt-1 text-center text-[10px] text-slate-500">скорость в км/ч</div>

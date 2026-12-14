@@ -1,12 +1,18 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SetupState } from "../types/setup";
 import DrivetrainForm from "../components/DrivetrainForm";
 import SpeedChartSvg from "../components/SpeedChartSvg";
 import VerdictCard from "../components/VerdictCard";
 import OffersSheet from "../components/OffersSheet";
-import { activeFrontTeeth, wheelMmFor } from "../core/gearTracks";
+import { CartIcon, CopyIcon } from "../components/ActionIcons";
+import { activeFrontTeeth, setupStats, wheelMmFor } from "../core/gearTracks";
 import { buildComparisonVerdict, type SetupInput } from "../core/setupAdvisor";
-import { getWheelPreset } from "../core/setupDefaults";
+import {
+  applyChainringConfig,
+  getWheelPreset,
+  MAX_RPM,
+  MIN_RPM,
+} from "../core/setupDefaults";
 import { formatCompareShare } from "../core/shareFormat";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { trackGearEvent } from "../utils/telemetry";
@@ -42,6 +48,15 @@ export default function CompareTab({
   const [offersOpen, setOffersOpen] = useState(false);
   const { copied, copy } = useCopyBadge();
 
+  // Fixie stays on Tab 1; normalize shared state and keep a single cadence.
+  useEffect(() => {
+    if (setupA.mode === "fixie") onChangeA(applyChainringConfig(setupA, "1x"));
+    if (setupB.mode === "fixie") onChangeB(applyChainringConfig(setupB, "1x"));
+    if (setupB.mode !== "fixie" && setupB.rpm !== setupA.rpm) {
+      onChangeB({ ...setupB, rpm: setupA.rpm });
+    }
+  }, [setupA, setupB, onChangeA, onChangeB]);
+
   const handleChangeA = (next: SetupState) => {
     onChangeA(next);
     trackGearEvent("compare_setups", {
@@ -65,7 +80,15 @@ export default function CompareTab({
     toInput(setupB),
     wheelMmFor(setupA),
     setupA.rpm,
+    wheelMmFor(setupB),
   );
+  const statsA = setupStats(setupA);
+  const statsB = setupStats(setupB);
+
+  const setSharedRpm = (rpm: number) => {
+    if (setupA.rpm !== rpm) handleChangeA({ ...setupA, rpm });
+    if (setupB.rpm !== rpm) handleChangeB({ ...setupB, rpm });
+  };
 
   const handleCopy = () => {
     void copy(formatCompareShare(toShare(setupA), toShare(setupB)), {
@@ -75,18 +98,46 @@ export default function CompareTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <DrivetrainForm value={setupA} onChange={handleChangeA} title="Setup A" accent="blue" />
-      <DrivetrainForm value={setupB} onChange={handleChangeB} title="Setup Б" accent="orange" />
-      <VerdictCard verdict={verdict} />
+      <DrivetrainForm
+        value={setupA}
+        onChange={handleChangeA}
+        title="Сетап А"
+        accent="blue"
+        allowFixie={false}
+        showCadence={false}
+      />
+      <DrivetrainForm
+        value={setupB}
+        onChange={handleChangeB}
+        title="Сетап Б"
+        accent="orange"
+        allowFixie={false}
+        showCadence={false}
+      />
+      <label className="block rounded-xl border border-slate-700 bg-slate-900/70 p-3 text-[11px] text-slate-400">
+        Общий каденс: <span className="font-semibold text-slate-100">{setupA.rpm} RPM</span>
+        <input
+          type="range"
+          min={MIN_RPM}
+          max={MAX_RPM}
+          step={1}
+          value={setupA.rpm}
+          aria-label="Общий каденс"
+          onChange={(e) => setSharedRpm(Number(e.target.value))}
+          className="mt-1 w-full accent-[#F97316]"
+        />
+      </label>
+      <VerdictCard verdict={verdict} statsA={statsA} statsB={statsB} />
       <SpeedChartSvg setupA={setupA} setupB={setupB} />
 
       <div className="flex gap-2">
         <button
           type="button"
           onClick={handleCopy}
-          className="flex-1 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white"
         >
-          📋 Скопировать сравнение
+          <CopyIcon />
+          Скопировать сравнение
         </button>
         <button
           type="button"
@@ -94,9 +145,10 @@ export default function CompareTab({
             hapticTap("light");
             setOffersOpen(true);
           }}
-          className="flex-1 rounded-xl border border-[#F97316]/60 bg-[#F97316]/10 px-3 py-2 text-xs font-semibold text-[#F97316]"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#F97316]/60 bg-[#F97316]/10 px-3 py-2 text-xs font-semibold text-[#F97316]"
         >
-          🛒 Найти запчасти в продаже
+          <CartIcon />
+          Найти запчасти в продаже
         </button>
       </div>
 

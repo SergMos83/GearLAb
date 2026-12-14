@@ -37,7 +37,7 @@ export function buildOfferItems(setups: SetupState[]): OfferItem[] {
         `${preset.speeds} speed cassette ${min}-${max}T`,
       );
     } else {
-      push(`cog-${setup.rearTeeth}`, `Ког ${setup.rearTeeth}T`, `${setup.rearTeeth}T cog`);
+      push(`cog-${setup.rearTeeth}`, `Задняя звезда ${setup.rearTeeth}T`, `${setup.rearTeeth}T cog`);
     }
     for (const ring of setup.frontRings) {
       push(`ring-${ring}`, `Звезда ${ring}T`, `${ring}T chainring`);

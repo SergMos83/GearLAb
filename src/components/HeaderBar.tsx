@@ -7,7 +7,7 @@ interface HeaderBarProps {
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "calc", label: "⚙️ Калькулятор" },
-  { id: "compare", label: "⚖️ Сравнение А / Б" },
+  { id: "compare", label: "⚖️ Сравнение" },
 ];
 
 export default function HeaderBar({ activeTab, onTabChange }: HeaderBarProps) {

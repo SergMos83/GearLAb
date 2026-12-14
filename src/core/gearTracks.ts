@@ -1,6 +1,6 @@
 import type { SetupState } from "../types/setup";
 import { WHEEL_CIRCUMFERENCE_MM } from "../types/drivetrain";
-import { speedKmh } from "./drivetrainMath";
+import { gearRatio, speedKmh, totalRangePct } from "./drivetrainMath";
 
 export const SPEED_MIN = 5;
 export const SPEED_MAX = 55;
@@ -43,17 +43,18 @@ export function buildSetupTracks(setup: SetupState): GearTrack[] {
   }));
 }
 
-export function clampSpeed(speed: number): number {
-  return Math.min(SPEED_MAX, Math.max(SPEED_MIN, speed));
+export function clampSpeed(speed: number, maxSpeed: number = SPEED_MAX): number {
+  return Math.min(maxSpeed, Math.max(SPEED_MIN, speed));
 }
 
 export function findClosestGear(
   tracks: GearTrack[],
   targetSpeed: number,
+  maxSpeed: number = SPEED_MAX,
 ): GearPoint | null {
   const all = tracks.flatMap((track) => track.points);
   const inRange = all.filter(
-    (point) => point.speedKmh >= SPEED_MIN && point.speedKmh <= SPEED_MAX,
+    (point) => point.speedKmh >= SPEED_MIN && point.speedKmh <= maxSpeed,
   );
   const pool = inRange.length > 0 ? inRange : all;
   let best: GearPoint | null = null;
@@ -66,4 +67,35 @@ export function findClosestGear(
     }
   }
   return best;
+}
+
+export interface SetupStats {
+  ratioMin: number;
+  ratioMax: number;
+  speedMin: number;
+  speedMax: number;
+  rangePct: number;
+}
+
+/** Min/max ratio & speed plus total range across a setup's gear combinations. */
+export function setupStats(setup: SetupState): SetupStats {
+  const wheelMm = wheelMmFor(setup);
+  const fronts = setup.frontRings.length > 0 ? setup.frontRings : [50];
+  const rears =
+    setup.mode === "fixie" || setup.cogs.length === 0 ? [setup.rearTeeth] : setup.cogs;
+  let ratioMin = Infinity;
+  let ratioMax = 0;
+  let speedMin = Infinity;
+  let speedMax = 0;
+  for (const front of fronts) {
+    for (const rear of rears) {
+      const ratio = gearRatio(front, rear);
+      const speed = speedKmh(front, rear, wheelMm, setup.rpm);
+      ratioMin = Math.min(ratioMin, ratio);
+      ratioMax = Math.max(ratioMax, ratio);
+      speedMin = Math.min(speedMin, speed);
+      speedMax = Math.max(speedMax, speed);
+    }
+  }
+  return { ratioMin, ratioMax, speedMin, speedMax, rangePct: totalRangePct(ratioMax, ratioMin) };
 }

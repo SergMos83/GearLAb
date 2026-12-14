@@ -18,12 +18,21 @@ const PLOT_W = W - LEFT - RIGHT;
 const TRACK_H = 34;
 const TOP = 26;
 const BOTTOM = 18;
-const GRID_SPEEDS = [SPEED_MIN, 15, 25, 35, 45, SPEED_MAX];
 const COLOR_A = "#3B82F6";
 const COLOR_B = "#F97316";
 
-const xFor = (speed: number) =>
-  LEFT + ((clampSpeed(speed) - SPEED_MIN) / (SPEED_MAX - SPEED_MIN)) * PLOT_W;
+function buildTicks(max: number): number[] {
+  const step = 10;
+  const ticks: number[] = [];
+  for (let s = SPEED_MIN; s <= max - step / 2; s += step) ticks.push(s);
+  ticks.push(max);
+  return ticks;
+}
+
+const xFor = (speed: number, max: number) =>
+  LEFT + ((clampSpeed(speed, max) - SPEED_MIN) / (max - SPEED_MIN)) * PLOT_W;
+
+const badgeRadius = (rearTeeth: number) => Math.min(9, 5.5 + rearTeeth * 0.08);
 
 interface ChartRow {
   prefix: string;
@@ -67,19 +76,27 @@ export default function SpeedChartSvg({ setupA, setupB }: SpeedChartSvgProps) {
   const tracksB = useMemo(() => (setupB ? buildSetupTracks(setupB) : []), [setupB]);
 
   const rows: ChartRow[] = [];
-  for (const track of tracksA) rows.push({ prefix: "A", track, color: COLOR_A });
+  for (const track of tracksA) rows.push({ prefix: "А", track, color: COLOR_A });
   for (const track of tracksB) rows.push({ prefix: "Б", track, color: COLOR_B });
 
+  const maxGearSpeed = Math.max(
+    SPEED_MIN,
+    ...tracksA.flatMap((track) => track.points.map((point) => point.speedKmh)),
+    ...tracksB.flatMap((track) => track.points.map((point) => point.speedKmh)),
+  );
+  const chartMaxSpeed = Math.max(SPEED_MAX, Math.ceil(maxGearSpeed / 5) * 5);
+  const ticks = buildTicks(chartMaxSpeed);
+
   const height = TOP + rows.length * TRACK_H + BOTTOM;
-  const closestA = findClosestGear(tracksA, scrub);
-  const closestB = setupB ? findClosestGear(tracksB, scrub) : null;
-  const cursorX = xFor(scrub);
+  const closestA = findClosestGear(tracksA, scrub, chartMaxSpeed);
+  const closestB = setupB ? findClosestGear(tracksB, scrub, chartMaxSpeed) : null;
+  const cursorX = xFor(scrub, chartMaxSpeed);
 
   const isClosest = (
     prefix: string,
     point: GearPoint,
   ): boolean => {
-    const target = prefix === "A" ? closestA : closestB;
+    const target = prefix === "А" ? closestA : closestB;
     return (
       !!target &&
       target.frontTeeth === point.frontTeeth &&
@@ -96,17 +113,23 @@ export default function SpeedChartSvg({ setupA, setupB }: SpeedChartSvgProps) {
         role="img"
         aria-label="График скоростей передач"
       >
-        {GRID_SPEEDS.map((speed) => (
+        {ticks.map((speed) => (
           <g key={speed}>
             <line
-              x1={xFor(speed)}
+              x1={xFor(speed, chartMaxSpeed)}
               y1={TOP - 6}
-              x2={xFor(speed)}
+              x2={xFor(speed, chartMaxSpeed)}
               y2={height - BOTTOM}
               stroke="#334155"
               strokeDasharray="2 4"
             />
-            <text x={xFor(speed)} y={TOP - 10} textAnchor="middle" fontSize="8" fill="#94a3b8">
+            <text
+              x={xFor(speed, chartMaxSpeed)}
+              y={TOP - 10}
+              textAnchor="middle"
+              fontSize="8"
+              fill="#94a3b8"
+            >
               {speed}
             </text>
           </g>
@@ -120,18 +143,35 @@ export default function SpeedChartSvg({ setupA, setupB }: SpeedChartSvgProps) {
                 {row.prefix} {row.track.frontTeeth}T
               </text>
               {row.track.points.map((point) => {
-                if (point.speedKmh < SPEED_MIN || point.speedKmh > SPEED_MAX) return null;
+                if (point.speedKmh < SPEED_MIN || point.speedKmh > chartMaxSpeed) return null;
                 const active = isClosest(row.prefix, point);
+                const cx = xFor(point.speedKmh, chartMaxSpeed);
+                if (!active) {
+                  return (
+                    <circle
+                      key={`${point.frontTeeth}x${point.rearTeeth}`}
+                      cx={cx}
+                      cy={y}
+                      r={4}
+                      fill={row.color}
+                    />
+                  );
+                }
+                const r = badgeRadius(point.rearTeeth);
                 return (
-                  <circle
-                    key={`${point.frontTeeth}x${point.rearTeeth}`}
-                    cx={xFor(point.speedKmh)}
-                    cy={y}
-                    r={active ? 6 : 4}
-                    fill={row.color}
-                    stroke={active ? "#ffffff" : "none"}
-                    strokeWidth={active ? 2 : 0}
-                  />
+                  <g key={`${point.frontTeeth}x${point.rearTeeth}`}>
+                    <circle cx={cx} cy={y} r={r} fill={row.color} stroke="#ffffff" strokeWidth={1.5} />
+                    <text
+                      x={cx}
+                      y={y + r * 0.34}
+                      textAnchor="middle"
+                      fontSize={r < 7 ? 6.5 : 7.5}
+                      fontWeight="700"
+                      fill="#ffffff"
+                    >
+                      {point.rearTeeth}
+                    </text>
+                  </g>
                 );
               })}
             </g>
@@ -150,8 +190,8 @@ export default function SpeedChartSvg({ setupA, setupB }: SpeedChartSvgProps) {
         </text>
       </svg>
       <div className={`mt-2 grid gap-2 ${setupB ? "grid-cols-2" : "grid-cols-1"}`}>
-        <ClosestReadout label="A" point={closestA} color={COLOR_A} />
-        {setupB && <ClosestReadout label="Б" point={closestB} color={COLOR_B} />}
+        <ClosestReadout label="Сетап А" point={closestA} color={COLOR_A} />
+        {setupB && <ClosestReadout label="Сетап Б" point={closestB} color={COLOR_B} />}
       </div>
       <label className="mt-2 block text-[11px] text-slate-400">
         Курсор скорости:{" "}
@@ -159,7 +199,7 @@ export default function SpeedChartSvg({ setupA, setupB }: SpeedChartSvgProps) {
         <input
           type="range"
           min={SPEED_MIN}
-          max={SPEED_MAX}
+          max={chartMaxSpeed}
           step={0.5}
           value={scrub}
           aria-label="Скорость курсора"

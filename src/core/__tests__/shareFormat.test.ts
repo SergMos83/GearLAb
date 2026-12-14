@@ -37,8 +37,8 @@ describe("shareFormat", () => {
       { ...baseGear, frontTeeth: 34, rearTeeth: 34 },
       { ...baseGear, frontTeeth: 50, rearTeeth: 17 },
     );
-    expect(text).toContain("A:");
-    expect(text).toContain("Б:");
+    expect(text).toContain("Сетап А:");
+    expect(text).toContain("Сетап Б:");
     expect(text).toContain("Разница скорости:");
     expect(text.endsWith("Рассчитано в @BikeApp_bot")).toBe(true);
     expect(text).not.toMatch(/https?:\/\//);
