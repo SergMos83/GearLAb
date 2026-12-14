@@ -10,6 +10,9 @@ import {
   STAGE_WIDTH,
   type Pt,
 } from "../core/chainGeometry";
+import { isCrossChained } from "../core/setupDefaults";
+import StageSteppers from "./StageSteppers";
+import WheelSelect from "./WheelSelect";
 
 const ANIM_SCALE = 0.22;
 const DASH_PERIOD = 9;
@@ -57,7 +60,12 @@ function LegendDot({ color, label }: { color: string; label: string }) {
   );
 }
 
-export default function DrivetrainStageSvg({ setup }: { setup: SetupState }) {
+interface DrivetrainStageSvgProps {
+  setup: SetupState;
+  onChange: (next: SetupState) => void;
+}
+
+export default function DrivetrainStageSvg({ setup, onChange }: DrivetrainStageSvgProps) {
   const [playing, setPlaying] = useState(true);
   const chainRef = useRef<SVGPathElement>(null);
   const crankRef = useRef<SVGGElement>(null);
@@ -162,10 +170,23 @@ export default function DrivetrainStageSvg({ setup }: { setup: SetupState }) {
         <Badge x={fx} y={frontLabelY} text={`${frontTeeth}T`} />
       </svg>
 
+      <StageSteppers setup={setup} onChange={onChange} />
+
       <div className="mt-2 grid grid-cols-3 gap-2 border-t border-slate-700/70 pt-2 text-center">
         <Metric label="Передаточное" value={ratio.toFixed(2)} />
         <Metric label="Скорость" value={`${speed.toFixed(1)} км/ч`} />
         <Metric label="Шаг / Диапазон" value={`${dev.toFixed(2)} м · ${Math.round(rangePct)}%`} />
+      </div>
+
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-slate-700/70 pt-2">
+        {isCrossChained(setup) ? (
+          <span className="flex items-center gap-1 rounded-md border border-amber-500/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+            <span aria-hidden="true">⚠️</span> Перекос цепи
+          </span>
+        ) : (
+          <span />
+        )}
+        <WheelSelect value={setup} onChange={onChange} inline />
       </div>
     </section>
   );

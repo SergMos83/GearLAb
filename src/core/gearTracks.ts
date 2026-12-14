@@ -29,7 +29,7 @@ export function buildSetupTracks(setup: SetupState): GearTrack[] {
   const fronts = setup.frontRings.length > 0 ? setup.frontRings : [50];
   const rearList =
     setup.mode === "fixie"
-      ? [setup.rearTeeth - 1, setup.rearTeeth, setup.rearTeeth + 1].filter((t) => t > 0)
+      ? [setup.rearTeeth]
       : setup.cogs.length > 0
         ? setup.cogs
         : [setup.rearTeeth];

@@ -1,18 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SetupState } from "../types/setup";
 import DrivetrainForm from "../components/DrivetrainForm";
+import CadenceSlider from "../components/CadenceSlider";
 import SpeedChartSvg from "../components/SpeedChartSvg";
 import VerdictCard from "../components/VerdictCard";
 import OffersSheet from "../components/OffersSheet";
 import { CartIcon, CopyIcon } from "../components/ActionIcons";
 import { activeFrontTeeth, setupStats, wheelMmFor } from "../core/gearTracks";
 import { buildComparisonVerdict, type SetupInput } from "../core/setupAdvisor";
-import {
-  applyChainringConfig,
-  getWheelPreset,
-  MAX_RPM,
-  MIN_RPM,
-} from "../core/setupDefaults";
+import { getWheelPreset } from "../core/setupDefaults";
 import { formatCompareShare } from "../core/shareFormat";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { trackGearEvent } from "../utils/telemetry";
@@ -23,6 +19,7 @@ interface CompareTabProps {
   setupB: SetupState;
   onChangeA: (next: SetupState) => void;
   onChangeB: (next: SetupState) => void;
+  onLoadToCalculator: (setup: SetupState) => void;
 }
 
 const toInput = (setup: SetupState): SetupInput => ({
@@ -44,18 +41,43 @@ export default function CompareTab({
   setupB,
   onChangeA,
   onChangeB,
+  onLoadToCalculator,
 }: CompareTabProps) {
   const [offersOpen, setOffersOpen] = useState(false);
+  const [flash, setFlash] = useState<"A" | "B" | null>(null);
   const { copied, copy } = useCopyBadge();
+  const aRef = useRef<HTMLDivElement>(null);
+  const bRef = useRef<HTMLDivElement>(null);
+  const flashTimer = useRef<number | null>(null);
 
-  // Fixie stays on Tab 1; normalize shared state and keep a single cadence.
-  useEffect(() => {
-    if (setupA.mode === "fixie") onChangeA(applyChainringConfig(setupA, "1x"));
-    if (setupB.mode === "fixie") onChangeB(applyChainringConfig(setupB, "1x"));
-    if (setupB.mode !== "fixie" && setupB.rpm !== setupA.rpm) {
-      onChangeB({ ...setupB, rpm: setupA.rpm });
-    }
-  }, [setupA, setupB, onChangeA, onChangeB]);
+  useEffect(
+    () => () => {
+      if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    },
+    [],
+  );
+
+  const focusSetup = (side: "A" | "B") => {
+    const el = side === "A" ? aRef.current : bRef.current;
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setFlash(side);
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlash(null), 1400);
+  };
+
+  const sendToCalculator = (setup: SetupState) => {
+    hapticTap("light");
+    onLoadToCalculator(setup);
+  };
+
+  const cardClass = (side: "A" | "B") =>
+    `scroll-mt-36 rounded-xl transition-shadow duration-300 ${
+      flash === side
+        ? side === "A"
+          ? "ring-2 ring-[#3B82F6]"
+          : "ring-2 ring-[#F97316]"
+        : ""
+    }`;
 
   const handleChangeA = (next: SetupState) => {
     onChangeA(next);
@@ -98,37 +120,29 @@ export default function CompareTab({
 
   return (
     <div className="flex flex-col gap-4">
-      <DrivetrainForm
-        value={setupA}
-        onChange={handleChangeA}
-        title="Сетап А"
-        accent="blue"
-        allowFixie={false}
-        showCadence={false}
-      />
-      <DrivetrainForm
-        value={setupB}
-        onChange={handleChangeB}
-        title="Сетап Б"
-        accent="orange"
-        allowFixie={false}
-        showCadence={false}
-      />
-      <label className="block rounded-xl border border-slate-700 bg-slate-900/70 p-3 text-[11px] text-slate-400">
-        Общий каденс: <span className="font-semibold text-slate-100">{setupA.rpm} RPM</span>
-        <input
-          type="range"
-          min={MIN_RPM}
-          max={MAX_RPM}
-          step={1}
-          value={setupA.rpm}
-          aria-label="Общий каденс"
-          onChange={(e) => setSharedRpm(Number(e.target.value))}
-          className="mt-1 w-full accent-[#F97316]"
+      <div ref={aRef} className={cardClass("A")}>
+        <DrivetrainForm
+          value={setupA}
+          onChange={handleChangeA}
+          title="Сетап А"
+          accent="blue"
+          showCadence={false}
+          onSendToCalculator={() => sendToCalculator(setupA)}
         />
-      </label>
+      </div>
+      <div ref={bRef} className={cardClass("B")}>
+        <DrivetrainForm
+          value={setupB}
+          onChange={handleChangeB}
+          title="Сетап Б"
+          accent="orange"
+          showCadence={false}
+          onSendToCalculator={() => sendToCalculator(setupB)}
+        />
+      </div>
+      <CadenceSlider value={setupA.rpm} onChange={setSharedRpm} label="Общий каденс" />
       <VerdictCard verdict={verdict} statsA={statsA} statsB={statsB} />
-      <SpeedChartSvg setupA={setupA} setupB={setupB} />
+      <SpeedChartSvg setupA={setupA} setupB={setupB} onSelectSetup={focusSetup} />
 
       <div className="flex gap-2">
         <button

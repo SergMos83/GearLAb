@@ -34,4 +34,19 @@ describe("dynamic speed bounds", () => {
     expect(closest).not.toBeNull();
     expect(closest!.speedKmh).toBeLessThanOrEqual(65);
   });
+
+  it("plots a single gear point for fixie setups", () => {
+    const fixie = {
+      ...defaultSetup("a"),
+      mode: "fixie" as const,
+      frontRings: [48],
+      activeFrontIndex: 0,
+      cogs: [16],
+      rearTeeth: 16,
+    };
+    const tracks = buildSetupTracks(fixie);
+    expect(tracks).toHaveLength(1);
+    expect(tracks[0].points).toHaveLength(1);
+    expect(tracks[0].points[0].rearTeeth).toBe(16);
+  });
 });

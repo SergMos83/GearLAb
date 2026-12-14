@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { SetupState } from "../types/setup";
 import DrivetrainStageSvg from "../components/DrivetrainStageSvg";
-import ShifterControls from "../components/ShifterControls";
+import CadenceSlider from "../components/CadenceSlider";
 import DrivetrainForm from "../components/DrivetrainForm";
 import SkidPatchPanel from "../components/SkidPatchPanel";
 import SpeedChartSvg from "../components/SpeedChartSvg";
@@ -38,9 +38,21 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <DrivetrainStageSvg setup={setup} />
-      <ShifterControls setup={setup} onChange={onChange} />
-      <DrivetrainForm value={setup} onChange={onChange} title="Трансмиссия" accent="blue" />
+      <DrivetrainStageSvg setup={setup} onChange={onChange} />
+      <CadenceSlider
+        value={setup.rpm}
+        label="Каденс (RPM)"
+        onChange={(rpm) => onChange({ ...setup, rpm })}
+      />
+      <DrivetrainForm
+        value={setup}
+        onChange={onChange}
+        title="Трансмиссия"
+        accent="blue"
+        showCadence={false}
+        showWheel={false}
+        showFixieRear={false}
+      />
 
       {isFixie ? (
         <SkidPatchPanel setup={setup} onChange={onChange} />
