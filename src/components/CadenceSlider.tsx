@@ -5,15 +5,21 @@ interface CadenceSliderProps {
   value: number;
   onChange: (rpm: number) => void;
   label?: string;
+  framed?: boolean;
 }
 
 export default function CadenceSlider({
   value,
   onChange,
   label = "Каденс (RPM)",
+  framed = true,
 }: CadenceSliderProps) {
   return (
-    <label className="block rounded-xl border border-slate-700 bg-slate-900/70 p-3 text-[11px] text-slate-400">
+    <label
+      className={`block text-[11px] text-slate-400 ${
+        framed ? "rounded-xl border border-slate-700 bg-slate-900/70 p-3" : ""
+      }`}
+    >
       {label}: <span className="font-semibold text-slate-100">{value} RPM</span>
       <input
         type="range"

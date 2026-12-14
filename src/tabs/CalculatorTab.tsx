@@ -8,7 +8,7 @@ import SpeedChartSvg from "../components/SpeedChartSvg";
 import OffersSheet from "../components/OffersSheet";
 import { CartIcon, CopyIcon } from "../components/ActionIcons";
 import { activeFrontTeeth, wheelMmFor } from "../core/gearTracks";
-import { getWheelPreset } from "../core/setupDefaults";
+import { wheelLabelFor } from "../core/wheelPresets";
 import { formatCalculatorShare } from "../core/shareFormat";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { hapticTap } from "../utils/telegram";
@@ -24,12 +24,11 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
   const frontTeeth = activeFrontTeeth(setup);
   const rearTeeth = setup.rearTeeth;
   const wheelMm = wheelMmFor(setup);
-  const wheel = getWheelPreset(setup.wheelId);
   const isFixie = setup.mode === "fixie";
 
   const handleCopy = () => {
     const text = formatCalculatorShare(
-      { frontTeeth, rearTeeth, wheelMm, wheelLabel: wheel.label, rpm: setup.rpm },
+      { frontTeeth, rearTeeth, wheelMm, wheelLabel: wheelLabelFor(setup), rpm: setup.rpm },
       setup.mode,
       setup.chainringConfig,
     );
@@ -50,7 +49,6 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
         title="Трансмиссия"
         accent="blue"
         showCadence={false}
-        showWheel={false}
         showFixieRear={false}
       />
 

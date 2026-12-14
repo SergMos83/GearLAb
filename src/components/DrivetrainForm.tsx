@@ -12,7 +12,7 @@ import { hapticTap } from "../utils/telegram";
 import CassettePicker from "./CassettePicker";
 import FrontRingPicker from "./FrontRingPicker";
 import ToothStepper from "./ToothStepper";
-import WheelSelect from "./WheelSelect";
+import WheelTirePicker from "./WheelTirePicker";
 import { ACCENTS, CHIP, type FormAccent } from "./formTheme";
 
 type ModeKey = ChainringConfig | "fixie";
@@ -101,22 +101,23 @@ export default function DrivetrainForm({
       <FrontRingPicker value={value} onChange={onChange} accent={accent} />
       {!isFixie && <CassettePicker value={value} onChange={onChange} accent={accent} />}
 
-      {(fixieRear || showWheel) && (
-        <div className="mt-3 flex items-end gap-3">
-          {fixieRear && (
-            <div className="flex flex-col gap-1 text-[11px] text-slate-400">
-              Задний ког
-              <ToothStepper
-                value={value.rearTeeth}
-                min={9}
-                max={30}
-                accent={accent}
-                ariaLabel="Задний ког"
-                onChange={changeRear}
-              />
-            </div>
-          )}
-          {showWheel && <WheelSelect value={value} onChange={onChange} />}
+      {fixieRear && (
+        <div className="mt-3 flex flex-col gap-1 text-[11px] text-slate-400">
+          Задний ког
+          <ToothStepper
+            value={value.rearTeeth}
+            min={9}
+            max={30}
+            accent={accent}
+            ariaLabel="Задний ког"
+            onChange={changeRear}
+          />
+        </div>
+      )}
+
+      {showWheel && (
+        <div className="mt-3 border-t border-slate-700/70 pt-3">
+          <WheelTirePicker value={value} onChange={onChange} accent={accent} />
         </div>
       )}
 

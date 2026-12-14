@@ -1,6 +1,6 @@
 import type { SetupState } from "../types/setup";
-import { WHEEL_CIRCUMFERENCE_MM } from "../types/drivetrain";
 import { gearRatio, speedKmh, totalRangePct } from "./drivetrainMath";
+import { wheelCircFor } from "./wheelPresets";
 
 export const SPEED_MIN = 5;
 export const SPEED_MAX = 55;
@@ -17,7 +17,7 @@ export interface GearTrack {
 }
 
 export function wheelMmFor(setup: SetupState): number {
-  return WHEEL_CIRCUMFERENCE_MM[setup.wheelId];
+  return wheelCircFor(setup);
 }
 
 export function activeFrontTeeth(setup: SetupState): number {

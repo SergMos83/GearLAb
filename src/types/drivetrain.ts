@@ -2,37 +2,20 @@ export type DrivetrainMode = "multi" | "fixie";
 
 export type ChainringConfig = "1x" | "2x" | "3x";
 
-export type WheelSizePreset =
-  | "700x25c"
-  | "700x28c"
-  | "700x40c"
-  | '29x2.25"'
-  | '27.5x2.2"'
-  | '20x1.75"';
+export type RimId = "16" | "20" | "24" | "26" | "27.5" | "28" | "32";
 
-export interface WheelPresetInfo {
-  id: WheelSizePreset;
+export interface TirePreset {
+  mm: number;
   label: string;
-  circumferenceMm: number;
 }
 
-export const WHEEL_PRESETS: WheelPresetInfo[] = [
-  { id: "700x25c", label: "700x25c", circumferenceMm: 2105 },
-  { id: "700x28c", label: "700x28c", circumferenceMm: 2136 },
-  { id: "700x40c", label: "700x40c (грейвел)", circumferenceMm: 2224 },
-  { id: '29x2.25"', label: '29x2.25" (МТБ)', circumferenceMm: 2288 },
-  { id: '27.5x2.2"', label: '27.5x2.2" (МТБ)', circumferenceMm: 2180 },
-  { id: '20x1.75"', label: '20x1.75" (складной)', circumferenceMm: 1515 },
-];
-
-export const WHEEL_CIRCUMFERENCE_MM: Record<WheelSizePreset, number> = {
-  "700x25c": 2105,
-  "700x28c": 2136,
-  "700x40c": 2224,
-  '29x2.25"': 2288,
-  '27.5x2.2"': 2180,
-  '20x1.75"': 1515,
-};
+export interface RimPreset {
+  id: RimId;
+  label: string;
+  bsdMm: number;
+  note: string;
+  tirePresets: TirePreset[];
+}
 
 export type CassetteDiscipline = "road" | "gravel" | "mtb";
 

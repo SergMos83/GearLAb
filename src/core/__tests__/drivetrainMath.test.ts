@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { WHEEL_CIRCUMFERENCE_MM } from "../../types/drivetrain";
 import {
   calcSkidPatches,
   circumferenceM,
@@ -19,16 +18,7 @@ describe("gcd", () => {
   });
 });
 
-describe("wheel circumference presets", () => {
-  it("exposes the expected millimeter values", () => {
-    expect(WHEEL_CIRCUMFERENCE_MM["700x25c"]).toBe(2105);
-    expect(WHEEL_CIRCUMFERENCE_MM["700x28c"]).toBe(2136);
-    expect(WHEEL_CIRCUMFERENCE_MM["700x40c"]).toBe(2224);
-    expect(WHEEL_CIRCUMFERENCE_MM['29x2.25"']).toBe(2288);
-    expect(WHEEL_CIRCUMFERENCE_MM['27.5x2.2"']).toBe(2180);
-    expect(WHEEL_CIRCUMFERENCE_MM['20x1.75"']).toBe(1515);
-  });
-
+describe("wheel circumference conversion", () => {
   it("converts wheel millimeters to meters", () => {
     expect(circumferenceM(2105)).toBeCloseTo(2.105, 5);
     expect(circumferenceM(2288)).toBeCloseTo(2.288, 5);

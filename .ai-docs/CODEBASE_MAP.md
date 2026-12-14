@@ -5,16 +5,16 @@ Use this map to locate symbols before reading files.
 - `postcss.config.js` (6 LOC): no top-level symbols
 - `tailwind.config.js` (13 LOC): no top-level symbols
 - `vite.config.ts` (10 LOC): no top-level symbols
-- `src/App.tsx` (66 LOC): updateA (L28), updateB (L34), loadToCalculator (L40)
+- `src/App.tsx` (81 LOC): updateA (L28), updateB (L39), loadToCalculator (L50)
 - `src/main.tsx` (13 LOC): no top-level symbols
 - `src/vite-env.d.ts` (9 LOC): ImportMetaEnv (L3), ImportMeta (L7)
 - `src/components/ActionIcons.tsx` (43 LOC): IconProps (L1), CopyIcon (L8), CartIcon (L26)
-- `src/components/CadenceSlider.tsx` (31 LOC): CadenceSliderProps (L4)
+- `src/components/CadenceSlider.tsx` (37 LOC): CadenceSliderProps (L4)
 - `src/components/CassettePicker.tsx` (69 LOC): CassettePickerProps (L9)
 - `src/components/ChartReadout.tsx` (40 LOC): ChartReadoutProps (L4), body (L18)
 - `src/components/ChartTrack.tsx` (89 LOC): ChartRow (L5), ChartTrackProps (L15), isActive (L30)
-- `src/components/DrivetrainForm.tsx` (140 LOC): ModeKey (L18), DrivetrainFormProps (L27), selectMode (L56), changeRear (L67)
-- `src/components/DrivetrainStageSvg.tsx` (194 LOC): Pt (L11), Badge (L23), Sprocket (L32), Pulley (L41), Metric (L45), LegendDot (L54), DrivetrainStageSvgProps (L63), crankRadPerSec (L91), tick (L93)
+- `src/components/DrivetrainForm.tsx` (141 LOC): ModeKey (L18), DrivetrainFormProps (L27), selectMode (L56), changeRear (L67)
+- `src/components/DrivetrainStageSvg.tsx` (190 LOC): Pt (L11), Badge (L22), Sprocket (L31), Pulley (L40), Metric (L44), LegendDot (L53), DrivetrainStageSvgProps (L62), crankRadPerSec (L90), tick (L92)
 - `src/components/FrontRingPicker.tsx` (86 LOC): FrontRingPickerProps (L8), sortPresets (L14), selectPreset (L28), selectRing (L34)
 - `src/components/HeaderBar.tsx` (55 LOC): TabId (L1), HeaderBarProps (L3)
 - `src/components/OffersSheet.tsx` (58 LOC): OffersSheetProps (L7)
@@ -24,7 +24,7 @@ Use this map to locate symbols before reading files.
 - `src/components/StageSteppers.tsx` (138 LOC): StageSteppersProps (L10), StepperRowProps (L18), StepperRow (L30), setRear (L74), shiftFront (L81), rearMinus (L96), rearPlus (L100)
 - `src/components/ToothStepper.tsx` (73 LOC): ToothStepperProps (L4), apply (L25), step (L31)
 - `src/components/VerdictCard.tsx` (94 LOC): VerdictCardProps (L4), StatRow (L10), span (L20)
-- `src/components/WheelSelect.tsx` (36 LOC): WheelSelectProps (L5)
+- `src/components/WheelTirePicker.tsx` (147 LOC): TireUnit (L15), WheelTirePickerProps (L22), formatValue (L28), applyMm (L43), step (L49), handleInput (L54), switchUnit (L62)
 - `src/components/chartGeometry.ts` (44 LOC): buildTicks (L13), xFor (L21), sprocketRadius (L27), sprocketPath (L31), step (L34)
 - `src/components/formTheme.ts` (9 LOC): FormAccent (L1)
 - `src/core/cassettes.ts` (125 LOC): getCassettePreset (L118), cassetteRangeTeeth (L122)
@@ -33,20 +33,22 @@ Use this map to locate symbols before reading files.
 - `src/core/gearTracks.ts` (101 LOC): GearPoint (L8), GearTrack (L14), wheelMmFor (L19), activeFrontTeeth (L23), buildSetupTracks (L27), clampSpeed (L46), findClosestGear (L50), SetupStats (L72), setupStats (L81)
 - `src/core/offers.ts` (47 LOC): OfferItem (L4), buildOfferItems (L10), push (L13)
 - `src/core/setupAdvisor.ts` (99 LOC): SetupInput (L4), CogPreview (L10), NeighborCogs (L19), buildPreview (L27), getNeighborCogs (L45), ComparisonVerdict (L63), buildComparisonVerdict (L73), climbingEasePct (L85)
-- `src/core/setupDefaults.ts` (136 LOC): cogsFromCassette (L24), getWheelPreset (L27), defaultSetup (L31), applyChainringConfig (L59), isCrossChained (L85), applyFixieMode (L99), applyCassette (L113), withFrontRing (L121), withRearTeeth (L130)
+- `src/core/setupDefaults.ts` (135 LOC): cogsFromCassette (L25), defaultSetup (L28), applyChainringConfig (L58), isCrossChained (L84), applyFixieMode (L98), applyCassette (L112), withFrontRing (L120), withRearTeeth (L129)
 - `src/core/shareFormat.ts` (59 LOC): r2 (L5), r1 (L6), ShareGear (L8), gearLine (L16), formatCalculatorShare (L22), formatCompareShare (L47)
+- `src/core/wheelPresets.ts` (61 LOC): round2 (L10), inch (L11), asIn (L12), asMm (L16), getRimPreset (L34), calcWheelCircumferenceMm (L39), clampTireWidthMm (L43), wheelCircFor (L48), wheelLabelFor (L53)
 - `src/core/__tests__/chainGeometry.test.ts` (77 LOC): no top-level symbols
-- `src/core/__tests__/drivetrainMath.test.ts` (108 LOC): no top-level symbols
+- `src/core/__tests__/drivetrainMath.test.ts` (98 LOC): no top-level symbols
 - `src/core/__tests__/gearTracks.test.ts` (52 LOC): no top-level symbols
 - `src/core/__tests__/setupAdvisor.test.ts` (90 LOC): aSpeed (L51), bSpeed (L52)
 - `src/core/__tests__/setupDefaults.test.ts` (61 LOC): no top-level symbols
 - `src/core/__tests__/shareFormat.test.ts` (46 LOC): no top-level symbols
-- `src/tabs/CalculatorTab.tsx` (97 LOC): CalculatorTabProps (L16), handleCopy (L30)
-- `src/tabs/CompareTab.tsx` (181 LOC): CompareTabProps (L17), toInput (L25), toShare (L31), focusSetup (L60), sendToCalculator (L68), cardClass (L73), handleChangeA (L82), handleChangeB (L91), setSharedRpm (L110), handleCopy (L115)
-- `src/types/drivetrain.ts` (54 LOC): DrivetrainMode (L1), ChainringConfig (L3), WheelSizePreset (L5), WheelPresetInfo (L13), CassetteDiscipline (L37), CassettePreset (L39), SkidPatches (L48)
-- `src/types/setup.ts` (18 LOC): SetupState (L3)
+- `src/core/__tests__/wheelPresets.test.ts` (92 LOC): no top-level symbols
+- `src/tabs/CalculatorTab.tsx` (95 LOC): CalculatorTabProps (L16), handleCopy (L29)
+- `src/tabs/CompareTab.tsx` (202 LOC): CompareTabProps (L18), toInput (L26), toShare (L32), focusSetup (L61), sendToCalculator (L69), cardClass (L74), handleChangeA (L83), handleChangeB (L92), setSharedRpm (L111), setSharedWheel (L116), handleCopy (L126)
+- `src/types/drivetrain.ts` (37 LOC): DrivetrainMode (L1), ChainringConfig (L3), RimId (L5), TirePreset (L7), RimPreset (L12), CassetteDiscipline (L20), CassettePreset (L22), SkidPatches (L31)
+- `src/types/setup.ts` (19 LOC): SetupState (L3)
 - `src/utils/offerLinks.ts` (11 LOC): getApiBaseUrl (L3), buildOfferLink (L9)
-- `src/utils/storage.ts` (59 LOC): PersistedState (L6), isSetup (L11), loadPersisted (L31), savePersisted (L52)
+- `src/utils/storage.ts` (108 LOC): PersistedState (L7), LegacySetup (L24), normalizeWheel (L26), normalizeSetup (L43), loadPersisted (L77), savePersisted (L101)
 - `src/utils/telegram.ts` (43 LOC): TelegramWebApp (L1), getTelegramWebApp (L13), initTelegramWebApp (L19), hapticTap (L29), hapticSelect (L37)
 - `src/utils/telemetry.ts` (64 LOC): TelegramWebAppLike (L7), getTelegram (L11), getApiBase (L15), shouldSend (L17), resolveUserId (L32), trackGearEvent (L48)
 - `src/utils/useCopyBadge.ts` (33 LOC): useCopyBadge (L5)

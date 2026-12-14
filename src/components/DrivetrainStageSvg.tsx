@@ -12,7 +12,6 @@ import {
 } from "../core/chainGeometry";
 import { isCrossChained } from "../core/setupDefaults";
 import StageSteppers from "./StageSteppers";
-import WheelSelect from "./WheelSelect";
 
 const ANIM_SCALE = 0.22;
 const DASH_PERIOD = 9;
@@ -178,16 +177,13 @@ export default function DrivetrainStageSvg({ setup, onChange }: DrivetrainStageS
         <Metric label="Шаг / Диапазон" value={`${dev.toFixed(2)} м · ${Math.round(rangePct)}%`} />
       </div>
 
-      <div className="mt-2 flex items-center justify-between gap-2 border-t border-slate-700/70 pt-2">
-        {isCrossChained(setup) ? (
-          <span className="flex items-center gap-1 rounded-md border border-amber-500/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+      {isCrossChained(setup) && (
+        <div className="mt-2 border-t border-slate-700/70 pt-2">
+          <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
             <span aria-hidden="true">⚠️</span> Перекос цепи
           </span>
-        ) : (
-          <span />
-        )}
-        <WheelSelect value={setup} onChange={onChange} inline />
-      </div>
+        </div>
+      )}
     </section>
   );
 }

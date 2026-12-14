@@ -1,6 +1,7 @@
 import { CASSETTE_PRESETS, getCassettePreset } from "./cassettes";
-import { WHEEL_PRESETS, type ChainringConfig, type WheelPresetInfo, type WheelSizePreset } from "../types/drivetrain";
+import type { ChainringConfig } from "../types/drivetrain";
 import type { SetupState } from "../types/setup";
+import { DEFAULT_RIM_ID, DEFAULT_TIRE_MM } from "./wheelPresets";
 
 export const DEFAULT_RPM = 85;
 export const MIN_RPM = 60;
@@ -24,10 +25,6 @@ export const CASSETTE_SPEEDS: number[] = Array.from(
 const cogsFromCassette = (id: string): number[] =>
   getCassettePreset(id)?.cogs ?? CASSETTE_PRESETS[0].cogs;
 
-export function getWheelPreset(id: WheelSizePreset): WheelPresetInfo {
-  return WHEEL_PRESETS.find((wheel) => wheel.id === id) ?? WHEEL_PRESETS[1];
-}
-
 export function defaultSetup(kind: "a" | "b" = "a"): SetupState {
   const cogs = cogsFromCassette(DEFAULT_CASSETTE_ID);
   if (kind === "b") {
@@ -39,7 +36,8 @@ export function defaultSetup(kind: "a" | "b" = "a"): SetupState {
       cassetteId: DEFAULT_CASSETTE_ID,
       cogs,
       rearTeeth: 17,
-      wheelId: "700x28c",
+      rimId: DEFAULT_RIM_ID,
+      tireWidthMm: DEFAULT_TIRE_MM,
       rpm: DEFAULT_RPM,
     };
   }
@@ -51,7 +49,8 @@ export function defaultSetup(kind: "a" | "b" = "a"): SetupState {
     cassetteId: DEFAULT_CASSETTE_ID,
     cogs,
     rearTeeth: 17,
-    wheelId: "700x28c",
+    rimId: DEFAULT_RIM_ID,
+    tireWidthMm: DEFAULT_TIRE_MM,
     rpm: DEFAULT_RPM,
   };
 }

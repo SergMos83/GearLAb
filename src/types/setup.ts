@@ -1,4 +1,4 @@
-import type { ChainringConfig, DrivetrainMode, WheelSizePreset } from "./drivetrain";
+import type { ChainringConfig, DrivetrainMode, RimId } from "./drivetrain";
 
 export interface SetupState {
   mode: DrivetrainMode;
@@ -13,6 +13,7 @@ export interface SetupState {
   cogs: number[];
   /** Currently selected rear cog teeth. */
   rearTeeth: number;
-  wheelId: WheelSizePreset;
+  rimId: RimId;
+  tireWidthMm: number;
   rpm: number;
 }

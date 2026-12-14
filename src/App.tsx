@@ -24,23 +24,38 @@ export default function App() {
     savePersisted(state);
   }, [state]);
 
-  // Wheel size and cadence are shared across both setups and tabs.
+  // Wheel setup and cadence are shared across both setups and tabs.
   const updateA = (next: SetupState) =>
     setState((prev) => ({
       setupA: next,
-      setupB: { ...prev.setupB, rpm: next.rpm, wheelId: next.wheelId },
+      setupB: {
+        ...prev.setupB,
+        rpm: next.rpm,
+        rimId: next.rimId,
+        tireWidthMm: next.tireWidthMm,
+      },
     }));
 
   const updateB = (next: SetupState) =>
     setState((prev) => ({
       setupB: next,
-      setupA: { ...prev.setupA, rpm: next.rpm, wheelId: next.wheelId },
+      setupA: {
+        ...prev.setupA,
+        rpm: next.rpm,
+        rimId: next.rimId,
+        tireWidthMm: next.tireWidthMm,
+      },
     }));
 
   const loadToCalculator = (setup: SetupState) => {
     setState((prev) => ({
       setupA: setup,
-      setupB: { ...prev.setupB, rpm: setup.rpm, wheelId: setup.wheelId },
+      setupB: {
+        ...prev.setupB,
+        rpm: setup.rpm,
+        rimId: setup.rimId,
+        tireWidthMm: setup.tireWidthMm,
+      },
     }));
     setTab("calc");
   };
