@@ -9,7 +9,7 @@ import { CartIcon, CopyIcon } from "../components/ActionIcons";
 import { activeFrontTeeth, setupStats, wheelMmFor } from "../core/gearTracks";
 import { buildComparisonVerdict, type SetupInput } from "../core/setupAdvisor";
 import { wheelLabelFor } from "../core/wheelPresets";
-import { formatCompareShare } from "../core/shareFormat";
+import { formatCompareShare, type ShareSetup } from "../core/shareFormat";
 import { useCopyBadge } from "../utils/useCopyBadge";
 import { trackGearEvent } from "../utils/telemetry";
 import { hapticTap } from "../utils/telegram";
@@ -28,13 +28,21 @@ const toInput = (setup: SetupState): SetupInput => ({
   chainringConfig: setup.mode === "fixie" ? "1x" : setup.chainringConfig,
 });
 
-const toShare = (setup: SetupState) => ({
-  frontTeeth: activeFrontTeeth(setup),
-  rearTeeth: setup.rearTeeth,
-  wheelMm: wheelMmFor(setup),
-  wheelLabel: wheelLabelFor(setup),
-  rpm: setup.rpm,
-});
+const toShare = (setup: SetupState): ShareSetup => {
+  const frontTeeth = activeFrontTeeth(setup);
+  const isFixie = setup.mode === "fixie";
+  return {
+    mode: setup.mode,
+    chainringConfig: isFixie ? "1x" : setup.chainringConfig,
+    frontTeeth,
+    frontRings: isFixie ? [frontTeeth] : setup.frontRings,
+    rearTeeth: setup.rearTeeth,
+    cogs: isFixie ? [setup.rearTeeth] : setup.cogs,
+    wheelMm: wheelMmFor(setup),
+    wheelLabel: wheelLabelFor(setup),
+    rpm: setup.rpm,
+  };
+};
 
 export default function CompareTab({
   setupA,

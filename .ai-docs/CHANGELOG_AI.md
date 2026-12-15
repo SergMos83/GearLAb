@@ -32,3 +32,7 @@ Compressed history of completed features. Read this to understand past architect
 ### [2026-12-14] - Step 8: Visual Alignment Polish (WheelTirePicker & SpeedChartSvg)
 - Summary: Aligned the rim select and tire stepper boxes to identical header height (`h-7`) and control height (`h-11`), added compact `rimOptionLabel` (`16" (305 мм)`) for the rim dropdown, auto-switched the tire unit pill to inches/mm when a matching quick preset is tapped, and moved the chart scrubber cursor line beneath tracks/dots/sprocket badges with `strokeOpacity={0.65}`.
 - Files: src/core/wheelPresets.ts, src/components/WheelTirePicker.tsx, src/components/SpeedChartSvg.tsx, src/core/__tests__/wheelPresets.test.ts.
+
+### [2026-12-15] - Step 9: Effective Gears & Viral Share Summary Upgrade
+- Summary: Added cross-chain-aware effective gear counting with 3.5% ratio dedup and climbing difficulty labels, then rebuilt both link-free Telegram share templates with full drivetrain composition, gear/speed/range summaries, and setup-context wiring from both tabs.
+- Files: src/core/effectiveGears.ts, src/core/shareFormat.ts, src/tabs/CalculatorTab.tsx, src/tabs/CompareTab.tsx, src/core/__tests__/shareFormat.test.ts.

@@ -27,11 +27,17 @@ export default function CalculatorTab({ setup, onChange }: CalculatorTabProps) {
   const isFixie = setup.mode === "fixie";
 
   const handleCopy = () => {
-    const text = formatCalculatorShare(
-      { frontTeeth, rearTeeth, wheelMm, wheelLabel: wheelLabelFor(setup), rpm: setup.rpm },
-      setup.mode,
-      setup.chainringConfig,
-    );
+    const text = formatCalculatorShare({
+      mode: setup.mode,
+      chainringConfig: isFixie ? "1x" : setup.chainringConfig,
+      frontTeeth,
+      frontRings: isFixie ? [frontTeeth] : setup.frontRings,
+      rearTeeth,
+      cogs: isFixie ? [rearTeeth] : setup.cogs,
+      wheelMm,
+      wheelLabel: wheelLabelFor(setup),
+      rpm: setup.rpm,
+    });
     void copy(text, { scope: "calculator", mode: setup.mode });
   };
 
